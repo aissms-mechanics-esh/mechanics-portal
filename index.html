@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Mechanics Simulation Repository | AISSMS COE, Pune</title>
+  <meta
+    name="description"
+    content="First-Year Engineering Mechanics student simulations portal — Dept. of Engineering Sciences & Humanities, AISSMS College of Engineering, Pune."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-card: #111827;
+      --bg-card-hover: #151e30;
+      --bg-elevated: #0f1624;
+      --border-color: #1f2937;
+      --border-hover: #374151;
+      --text-primary: #f9fafb;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent-blue: #3b82f6;
+      --accent-blue-hover: #2563eb;
+      --accent-red: #f93737;
+      --accent-red-soft: rgba(249, 55, 55, 0.12);
+      --accent-blue-soft: rgba(59, 130, 246, 0.12);
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.28);
+      --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(59, 130, 246, 0.25);
+      --transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(59, 130, 246, 0.12), transparent),
+        radial-gradient(ellipse 50% 40% at 90% 10%, rgba(249, 55, 55, 0.06), transparent);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Branding */
+    .site-header {
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px 0;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .institution-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .institution-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .dept-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .site-title {
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-top: 4px;
+    }
+
+    .site-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .coordinator-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    .coordinator-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      box-shadow: 0 0 8px rgba(249, 55, 55, 0.6);
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
+
+    .btn-submit-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent-blue), #2563eb);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.28);
+    }
+
+    .btn-submit-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+      filter: brightness(1.06);
+    }
+
+    .btn-submit-link:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 28px 0 56px;
+    }
+
+    /* Controls: Search, Filter & Stats */
+    .controls-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1 1 320px;
+      max-width: 540px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 11px 38px 11px 40px;
+      font-size: 0.925rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      color: var(--text-primary);
+      background: var(--border-color);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .stats-pill strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(31, 41, 55, 0.7);
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .filter-pill {
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+      background: rgba(31, 41, 55, 0.5);
+    }
+
+    .filter-pill.active {
+      background: var(--accent-blue-soft);
+      color: #60a5fa;
+      border-color: rgba(59, 130, 246, 0.5);
+      font-weight: 600;
+    }
+
+    .filter-pill:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    /* Cards Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background-color var(--transition);
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .project-card.is-featured {
+      border-color: rgba(249, 55, 55, 0.35);
+      background: linear-gradient(180deg, rgba(249, 55, 55, 0.04) 0%, var(--bg-card) 42%);
+    }
+
+    .project-card.is-featured:hover {
+      border-color: rgba(249, 55, 55, 0.55);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(249, 55, 55, 0.22);
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-blue-soft);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+    }
+
+    .featured-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-red-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(249, 55, 55, 0.32);
+    }
+
+    .ay-tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .card-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .card-description {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(31, 41, 55, 0.8);
+      font-size: 0.84rem;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: var(--text-secondary);
+    }
+
+    .meta-icon {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .meta-label {
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-right: 4px;
+    }
+
+    .meta-value {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .btn-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-align: center;
+    }
+
+    .btn-launch {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-launch:hover {
+      background: var(--accent-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-source {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-source:hover {
+      border-color: var(--border-hover);
+      background: #1a2333;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-hover);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .btn-reset {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      border-color: var(--accent-blue);
+      color: #60a5fa;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hover);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+      animation: modalFadeIn 180ms ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-close {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .modal-close:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+    }
+
+    .modal-body {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .checklist-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-blue-soft);
+      color: #60a5fa;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .modal-note {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .modal-footer {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hover);
+      border-left: 4px solid var(--accent-red);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      max-width: 360px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 60;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      padding: 20px 0;
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 22px 0;
+        gap: 16px;
+      }
+
+      .header-actions {
+        padding-top: 0;
+      }
+
+      .btn-submit-link {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .controls-top {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-wrapper {
+        max-width: none;
+      }
+
+      .stats-bar {
+        justify-content: space-between;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .card-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="institution-row">
+          <span class="institution-badge">AISSMS College of Engineering, Pune</span>
+          <span class="dept-label">Dept. of Engineering Sciences &amp; Humanities</span>
+        </div>
+        <h1 class="site-title">Engineering Mechanics Simulation Repository</h1>
+        <p class="site-subtitle">Engineering Mechanics Simulation Repository &bull; AY 2026-27 (Sem-I)</p>
+        <div class="coordinator-line">
+          <span class="coordinator-dot" aria-hidden="true"></span>
+          <span>Guided &amp; Coordinated By: <strong>Mrs. M. A. D'Cruz</strong></span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="#submit-modal" id="openSubmitModalBtn" class="btn-submit-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          Submit Simulation Link
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-panel" aria-label="Search and filter simulations">
+      <div class="controls-top">
+        <div class="search-wrapper">
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search by title, topic, student name, roll no., or guide..."
+            aria-label="Search simulations"
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="stats-bar" aria-live="polite">
+          <span class="stats-pill">
+            Showing <strong id="visibleCount">0</strong> of <strong id="totalCount">0</strong> simulations
+          </span>
+        </div>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter by topic">
+        <span class="filter-label">Topics:</span>
+        <button type="button" class="filter-pill active" data-topic="All">All</button>
+        <button type="button" class="filter-pill" data-topic="Friction">Friction</button>
+        <button type="button" class="filter-pill" data-topic="Equilibrium">Equilibrium</button>
+        <button type="button" class="filter-pill" data-topic="Trusses">Trusses</button>
+        <button type="button" class="filter-pill" data-topic="Kinematics">Kinematics</button>
+      </div>
+    </section>
+
+    <section aria-label="Student simulation projects">
+      <div id="projectsGrid" class="projects-grid"></div>
+
+      <div id="emptyState" class="empty-state">
+        <h3>No matching simulations found</h3>
+        <p>Try adjusting your search keywords or selecting a different Engineering Mechanics topic.</p>
+        <button type="button" id="resetFiltersBtn" class="btn-reset">Reset Search &amp; Filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      First-Year Engineering Mechanics Portal &bull; Dept. of Engineering Sciences &amp; Humanities, AISSMS College of Engineering, Pune
+    </div>
+  </footer>
+
+  <!-- Submit Simulation Modal -->
+  <div id="submit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Submit Your Simulation Link</h2>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>
+          First-Year Engineering Mechanics student groups can submit their interactive web or Streamlit simulations to be featured in the department repository.
+        </p>
+        <ol class="checklist">
+          <li>
+            <span class="checklist-num">1</span>
+            <span><strong>Live Simulation URL:</strong> Deploy your app (e.g., Streamlit Community Cloud, GitHub Pages, or Hugging Face Spaces) and copy the public link.</span>
+          </li>
+          <li>
+            <span class="checklist-num">2</span>
+            <span><strong>GitHub Repository URL:</strong> Ensure your source code repository is public and includes a brief <code>README.md</code>.</span>
+          </li>
+          <li>
+            <span class="checklist-num">3</span>
+            <span><strong>Team Details:</strong> Include full names and roll numbers of all group members (e.g., <code>Name (26AI001)</code>).</span>
+          </li>
+          <li>
+            <span class="checklist-num">4</span>
+            <span><strong>Topic &amp; Guide:</strong> Mention the syllabus topic (Friction, Equilibrium, Trusses, Kinematics) and your faculty guide.</span>
+          </li>
+        </ol>
+        <p class="modal-note">
+          Share these four details with <strong>Mrs. M. A. D'Cruz</strong> (or submit via your class Google Form once linked in <code>index.html</code>) to have your project added to <code>projects.json</code>.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <a id="googleFormLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-card btn-launch" style="display: none;">
+          Open Submission Form ↗
+        </a>
+        <button type="button" id="modalDoneBtn" class="btn-card btn-source">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Optional: Paste a Google Form URL below to enable a direct "Open Submission Form" button inside the modal.
+    const CONFIG = {
+      googleFormUrl: ""
+    };
+
+    // Fallback data used only if fetch('projects.json') is blocked (e.g., opening index.html directly via file://).
+    const FALLBACK_PROJECTS = [
+      {
+        title: "Ladder Friction — Interactive 2D Equilibrium Solver",
+        topic: "Friction",
+        academicYear: "AY 2026-27",
+        description:
+          "Symbolic static equilibrium solver and interactive Free Body Diagram generator for ladder friction numericals using Python, SymPy, Matplotlib, and Streamlit.",
+        team: "Adarsh Vijapure (26PAI003), Aaryan Dhonde (26AI002), Adwait Satkar (26AI006)",
+        guide: "Mrs. M. A. D'Cruz",
+        liveUrl: "https://ladder-friction.streamlit.app",
+        repoUrl: "https://github.com/adarshvijapure/Ladder-Friction",
+        featured: true
+      },
+      {
+        title: "[Sample Demo] Coplanar Force System — Resultant & Moment Calculator",
+        topic: "Equilibrium",
+        academicYear: "AY 2026-27",
+        description:
+          "Interactive vector addition and Varignon's theorem visualizer for resolving concurrent and non-concurrent coplanar force systems with step-by-step equilibrium checks.",
+        team: "Sample Student 1 (26CE001), Sample Student 2 (26CE002), Sample Student 3 (26CE003)",
+        guide: "Mrs. M. A. D'Cruz",
+        liveUrl: "#",
+        repoUrl: "#",
+        featured: false
+      },
+      {
+        title: "[Sample Demo] Plane Truss Analyzer — Method of Joints Visualizer",
+        topic: "Trusses",
+        academicYear: "AY 2026-27",
+        description:
+          "Determines support reactions and axial member forces (tension and compression) in determinate Warren and Pratt trusses with color-coded load diagrams.",
+        team: "Sample Student 4 (26ME010), Sample Student 5 (26ME011), Sample Student 6 (26ME012)",
+        guide: "Mrs. M. A. D'Cruz",
+        liveUrl: "#",
+        repoUrl: "#",
+        featured: false
+      },
+      {
+        title: "[Sample Demo] Projectile & Curvilinear Motion — Trajectory Simulator",
+        topic: "Kinematics",
+        academicYear: "AY 2026-27",
+        description:
+          "Plots parabolic trajectories, velocity vectors, and normal-tangential acceleration components for particles launched on horizontal and inclined planes.",
+        team: "Sample Student 7 (26ET021), Sample Student 8 (26ET022), Sample Student 9 (26ET023)",
+        guide: "Mrs. M. A. D'Cruz",
+        liveUrl: "#",
+        repoUrl: "#",
+        featured: false
+      }
+    ];
+
+    const state = {
+      projects: [],
+      activeTopic: "All",
+      searchQuery: ""
+    };
+
+    const elements = {
+      grid: document.getElementById("projectsGrid"),
+      emptyState: document.getElementById("emptyState"),
+      searchInput: document.getElementById("searchInput"),
+      clearSearchBtn: document.getElementById("clearSearchBtn"),
+      resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+      visibleCount: document.getElementById("visibleCount"),
+      totalCount: document.getElementById("totalCount"),
+      filterPills: document.querySelectorAll(".filter-pill"),
+      modal: document.getElementById("submit-modal"),
+      openModalBtn: document.getElementById("openSubmitModalBtn"),
+      closeModalBtn: document.getElementById("closeModalBtn"),
+      modalDoneBtn: document.getElementById("modalDoneBtn"),
+      googleFormLink: document.getElementById("googleFormLink"),
+      toast: document.getElementById("toast")
+    };
+
+    let toastTimer = null;
+
+    function showToast(message) {
+      elements.toast.textContent = message;
+      elements.toast.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        elements.toast.classList.remove("visible");
+      }, 3400);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isPlaceholderUrl(url) {
+      return !url || url === "#";
+    }
+
+    function createCardHTML(project) {
+      const year = project.academicYear || "AY 2026-27";
+      const featuredBadge = project.featured
+        ? '<span class="featured-badge">Featured</span>'
+        : "";
+      const livePlaceholder = isPlaceholderUrl(project.liveUrl);
+      const repoPlaceholder = isPlaceholderUrl(project.repoUrl);
+
+      return `
+        <article class="project-card ${project.featured ? "is-featured" : ""}">
+          <div class="card-top">
+            <div class="card-badges">
+              <div class="badge-group">
+                <span class="topic-badge">${escapeHtml(project.topic)}</span>
+                ${featuredBadge}
+              </div>
+              <span class="ay-tag">${escapeHtml(year)}</span>
+            </div>
+
+            <h2 class="card-title">${escapeHtml(project.title)}</h2>
+            <p class="card-description" title="${escapeHtml(project.description)}">
+              ${escapeHtml(project.description)}
+            </p>
+          </div>
+
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg class="meta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <div>
+                <span class="meta-label">Team:</span>
+                <span class="meta-value">${escapeHtml(project.team)}</span>
+              </div>
+            </div>
+
+            <div class="meta-item">
+              <svg class="meta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+              <div>
+                <span class="meta-label">Guide:</span>
+                <span class="meta-value">${escapeHtml(project.guide)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a
+              href="${escapeHtml(project.liveUrl || "#")}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-card btn-launch"
+              data-placeholder="${livePlaceholder}"
+            >
+              Launch Simulation &#8599;
+            </a>
+            <a
+              href="${escapeHtml(project.repoUrl || "#")}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-card btn-source"
+              data-placeholder="${repoPlaceholder}"
+            >
+              Source Code
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function getFilteredProjects() {
+      const query = state.searchQuery.trim().toLowerCase();
+      return state.projects.filter((project) => {
+        const matchesTopic =
+          state.activeTopic === "All" ||
+          (project.topic && project.topic.toLowerCase() === state.activeTopic.toLowerCase());
+
+        if (!matchesTopic) return false;
+        if (!query) return true;
+
+        const searchableText = [
+          project.title,
+          project.topic,
+          project.team,
+          project.guide,
+          project.description
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        return searchableText.includes(query);
+      });
+    }
+
+    function renderProjects() {
+      const filtered = getFilteredProjects();
+      elements.totalCount.textContent = String(state.projects.length);
+      elements.visibleCount.textContent = String(filtered.length);
+
+      if (filtered.length === 0) {
+        elements.grid.innerHTML = "";
+        elements.emptyState.classList.add("visible");
+        return;
+      }
+
+      elements.emptyState.classList.remove("visible");
+      elements.grid.innerHTML = filtered.map(createCardHTML).join("");
+    }
+
+    function setActiveTopic(topic) {
+      state.activeTopic = topic;
+      elements.filterPills.forEach((pill) => {
+        const isActive = pill.dataset.topic === topic;
+        pill.classList.toggle("active", isActive);
+        pill.setAttribute("aria-pressed", String(isActive));
+      });
+      renderProjects();
+    }
+
+    function resetFilters() {
+      state.searchQuery = "";
+      elements.searchInput.value = "";
+      elements.clearSearchBtn.classList.remove("visible");
+      setActiveTopic("All");
+    }
+
+    function openModal() {
+      elements.modal.classList.add("open");
+      elements.modal.setAttribute("aria-hidden", "false");
+      elements.closeModalBtn.focus();
+    }
+
+    function closeModal() {
+      elements.modal.classList.remove("open");
+      elements.modal.setAttribute("aria-hidden", "true");
+      if (window.location.hash === "#submit-modal") {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      elements.openModalBtn.focus();
+    }
+
+    async function loadProjects() {
+      try {
+        const response = await fetch("projects.json", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        if (!Array.isArray(data)) {
+          throw new Error("Invalid projects.json format");
+        }
+        state.projects = data;
+      } catch (err) {
+        // Fallback allows immediate preview even when opened directly via file://
+        state.projects = FALLBACK_PROJECTS;
+      }
+      renderProjects();
+    }
+
+    // Event Listeners
+    elements.searchInput.addEventListener("input", (event) => {
+      state.searchQuery = event.target.value;
+      elements.clearSearchBtn.classList.toggle("visible", state.searchQuery.length > 0);
+      renderProjects();
+    });
+
+    elements.clearSearchBtn.addEventListener("click", () => {
+      state.searchQuery = "";
+      elements.searchInput.value = "";
+      elements.clearSearchBtn.classList.remove("visible");
+      elements.searchInput.focus();
+      renderProjects();
+    });
+
+    elements.filterPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        setActiveTopic(pill.dataset.topic || "All");
+      });
+    });
+
+    elements.resetFiltersBtn.addEventListener("click", resetFilters);
+
+    elements.grid.addEventListener("click", (event) => {
+      const link = event.target.closest("a.btn-card");
+      if (!link) return;
+      if (link.dataset.placeholder === "true") {
+        event.preventDefault();
+        showToast("Sample Demo entry — replace this placeholder URL in projects.json with a real student link.");
+      }
+    });
+
+    elements.openModalBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      openModal();
+    });
+
+    elements.closeModalBtn.addEventListener("click", closeModal);
+    elements.modalDoneBtn.addEventListener("click", closeModal);
+
+    elements.modal.addEventListener("click", (event) => {
+      if (event.target === elements.modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && elements.modal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    if (CONFIG.googleFormUrl) {
+      elements.googleFormLink.href = CONFIG.googleFormUrl;
+      elements.googleFormLink.style.display = "inline-flex";
+    }
+
+    if (window.location.hash === "#submit-modal") {
+      openModal();
+    }
+
+    loadProjects();
+  </script>
+</body>
+</html>
