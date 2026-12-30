@@ -86,8 +86,8 @@
     "description": "Symbolic static equilibrium solver and interactive Free Body Diagram generator for ladder friction numericals using Python, SymPy, Matplotlib, and Streamlit.",
     "team": "Adarsh Vijapure (26PAI003), Aaryan Dhonde (26AI002), Adwait Satkar (26AI006)",
     "guide": "Mrs. M. A. D'Cruz",
-    "liveUrl": "https://adarshvijapure-ladder-friction-app-y3ijy3.streamlit.app/",
-    "repoUrl": "https://github.com/adarshvijapure/Ladder-Friction",
+    "liveUrl": "https://aissms-ladder-friction.streamlit.app/",
+    "repoUrl": "https://github.com/aissms-mechanics-esh/mechanics-portal/tree/main/simulations/unit-3/ladder-friction",
     "featured": true,
     "isPlaceholder": false
   },
