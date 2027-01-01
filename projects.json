@@ -8,10 +8,10 @@
     "description": "Multi-geometry area and center-of-gravity solver supporting unlimited additive solids (+A) and subtractive cutouts (-A) with a 60fps HTML5 Canvas blueprint animation and step-by-step derivation.",
     "team": "Ayaan Mulla (26AI024), Atharv Shewale (26AI021), Saniya Atkari (26AI023)",
     "guide": "Mrs. M. A. D'Cruz",
-    "liveUrl": "",
+    "liveUrl": "https://aissms-composite-centroid.streamlit.app/",
     "repoUrl": "https://github.com/aissms-mechanics-esh/mechanics-portal/tree/main/simulations/unit-1/composite-centroid",
     "featured": true,
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "unit": "Unit I",
