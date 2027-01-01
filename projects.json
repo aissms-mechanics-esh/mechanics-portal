@@ -22,10 +22,10 @@
     "description": "Interactive simulation of Gravesand's apparatus with 2-5 hanging weights, ideal and experimental-error modes, analytical resolution, tip-to-tail SVG force polygon, and CSV/PDF report.",
     "team": "Amar Shinde (26AI009), Arnav Nandurkar (26AI015), Aryan Kodre (26AI017), Aryan Thonge (26AI019)",
     "guide": "Mrs. M. A. D'Cruz",
-    "liveUrl": "",
+    "liveUrl": "https://aissms-polygon-law.streamlit.app/",
     "repoUrl": "https://github.com/aissms-mechanics-esh/mechanics-portal/tree/main/simulations/unit-1/polygon-law-of-forces",
     "featured": true,
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "unit": "Unit I",
@@ -128,7 +128,7 @@
     "description": "Interactive 3D friction simulation (Three.js and Chart.js) with adjustable object shape, materials, mass, applied force, gravity, incline angle, live force balance, and CSV export.",
     "team": "Adit Khaladkar (26AI004), Aditya Karkar (26AI005), Anshul Shinde (26AI011 [VERIFY]), Amey Hedau (26AI010), Atharv Chandurkar (26AI020), Atharv Anaje (26AI022)",
     "guide": "Mrs. M. A. D'Cruz",
-    "liveUrl": "https://mechanicsfrictionlab.netlify.app/",
+    "liveUrl": "https://aissms-friction-lab.streamlit.app/",
     "repoUrl": "https://github.com/aissms-mechanics-esh/mechanics-portal/tree/main/simulations/unit-3/friction-lab",
     "featured": true,
     "isPlaceholder": false
